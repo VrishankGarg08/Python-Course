@@ -37,4 +37,4 @@ class Sprite(pygame.sprite.Sprite) :
     def change_background_color():
         global bg_color 
         bg_color = random.choice([BLACK,WHITE,GREEN])
-        
+Sprites_list = pygame.sprite.Group()
