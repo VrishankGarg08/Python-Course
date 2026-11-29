@@ -6,6 +6,8 @@ import random
 pygame.init()
 Color_Change_Event = pygame.USEREVENT + 1 
 Background_Change_Event = pygame.USEREVENT + 2
+SCREEN = pygame.display.set_mode((500,400))
+pygame.display.set_caption("Boundary Sprite")
 BLUE   = pygame.Color('blue')
 YELLOW = pygame.Color("yellow")
 ORANGE = pygame.Color('orange')
@@ -32,9 +34,31 @@ class Sprite(pygame.sprite.Sprite) :
         if Boundary_Hit :
             pygame.event.post(pygame.event.Event(Color_Change_Event))
             pygame.event.post(pygame.event.Event(Background_Change_Event))
-    def color_change(self):
+    def Color_Change(self):
         self.image.fill(random.choice([ORANGE,YELLOW,BLUE,RED]))
-    def change_background_color():
+def Change_Background_Color():
         global bg_color 
         bg_color = random.choice([BLACK,WHITE,GREEN])
 Sprites_list = pygame.sprite.Group()
+SP1 = Sprite(YELLOW,20,30)
+SP1.rect.x = random.randint(0,480)
+SP1.rect.y = random.randint(0,370)
+Sprites_list.add(SP1)
+bg_color = BLACK
+SCREEN.fill(bg_color)
+Exit = False
+clock = pygame.time.Clock()
+while not Exit :
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT :
+            Exit = True
+        elif event.type == Color_Change_Event :
+            SP1.Color_Change()
+        elif event.type == Background_Change_Event:
+            Change_Background_Color()
+    Sprites_list.update()
+    SCREEN.fill(bg_color)
+    Sprites_list.draw(SCREEN)
+    pygame.display.flip()
+    clock.tick(240)
+pygame.quit()
