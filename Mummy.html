@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Happy 38th Birthday Mummy - Our Superstar</title>
+    <title>Happy Birthday Mummy - Our Superstar</title>
     <style>
         * {
             margin: 0;
@@ -19,36 +19,16 @@
             user-select: none
         }
 
-        img {
-            width: 100%;
-            max-width: 900px;
-            display: block;
-            margin: auto;
-            pointer-events: none;
-            -webkit-user-drag: none
-        }
-
-        button {
-            background: #ff5a8a;
-            color: #fff;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 30px;
-            font-size: 18px;
-            margin: 20px;
-            cursor: pointer
-        }
-
         .top {
             background: linear-gradient(180deg, #ffd6e0, #ffe8c5);
-            padding: 40px 20px 20px
+            padding: 45px 20px 25px
         }
 
         .small {
             letter-spacing: 2px;
             color: #a63a5a;
             font-weight: bold;
-            font-size: 13px
+            font-size: 14px
         }
 
         .star {
@@ -59,19 +39,18 @@
 
         h1 {
             font-size: 58px;
-            line-height: 1.05;
-            color: #333
+            line-height: 1.05
         }
 
         h1 span {
             color: #f04a85
         }
 
-        .age {
-            font-size: 24px;
+        .date {
+            font-size: 26px;
             font-weight: bold;
             color: #6e2a4a;
-            margin: 12px 0 5px
+            margin: 12px 0
         }
 
         .pill {
@@ -79,49 +58,149 @@
             background: #fff;
             padding: 13px 26px;
             border-radius: 30px;
-            margin: 18px 0;
+            margin: 15px 0;
             color: #a63a5a;
-            font-weight: bold;
-            font-size: 18px
+            font-weight: bold
+        }
+
+        img.main {
+            width: 100%;
+            max-width: 900px;
+            display: block;
+            margin: auto;
+            pointer-events: none
+        }
+
+        button {
+            background: #ff5a8a;
+            color: #fff;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-size: 18px;
+            margin: 20px;
+            cursor: pointer
+        }
+
+        .chit-bg {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 99;
+            justify-content: center;
+            align-items: center;
+            padding: 20px
+        }
+
+        .chit {
+            background: #fff;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 3px solid #ff5a8a;
+            animation: pop .4s
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.7)
+            }
+
+            to {
+                transform: scale(1)
+            }
+        }
+
+        .chit h2 {
+            color: #f04a85;
+            font-size: 26px
+        }
+
+        .chit p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 15px 0;
+            text-align: left
+        }
+
+        .close {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            margin-top: 10px;
+            cursor: pointer
+        }
+
+        .confetti {
+            position: fixed;
+            font-size: 30px;
+            z-index: 100;
+            pointer-events: none
         }
     </style>
 </head>
 
-<body oncontextmenu="return false" ondragstart="return false">
+<body oncontextmenu="return false">
 
     <div class="top">
-        <p class="small">A LITTLE SURPRISE FROM YOUR FAMILY</p>
+        <p class="small">A LITTLE SURPRISE FOR OUR SUPERSTAR</p>
         <div class="star">SUPERSTAR</div>
-        <p class="small">OF OUR FAMILY</p>
         <h1>Happy Birthday,<br><span>Mummy ❤️</span></h1>
-        <p class="age">Turning 38 • 13th December</p>
+        <p class="date">13th December</p>
         <p>The Woman Who Makes Every Moment Magical</p>
         <div class="pill">38 YEARS OF BEING AMAZING</div>
         <p style="font-weight:bold;font-size:20px">With all our love, Vrishank Garg</p>
     </div>
 
-    <img src="website.png">
+    <img class="main" src="website.png">
 
-    <button onclick="surprise()">Click for a Birthday Surprise! 🎉</button>
+    <button onclick="openChit()">Open Your Surprise Chit 💌</button>
 
     <div style="background:#fff;padding:30px;border-radius:20px;text-align:left;max-width:800px;margin:20px auto">
         <h2>Dear Mummy,</h2><br>
         <p>Happy 38th Birthday to the most extraordinary woman we know. Your laughter lights up our home, your kindness
             touches every heart, and your strength inspires us every single day.</p><br>
-        <p>38 years of love, laughter and magic — and we are so lucky to be a part of it.</p><br>
         <p><b>You are our superstar. Happy Birthday, Mummy! We love you forever.</b></p><br>
-        <p>Happy 38th Birthday, Mummy!<br>For the best Mummy ever — 13th December ❤️<br><br>With all our
-            love,<br><b>Vrishank Garg</b></p>
+        <p>Happy Birthday, Mummy!<br>For the best Mummy ever — 13th December ❤️<br><br>With all our love,<br><b>Vrishank
+                Garg</b></p>
+    </div>
+
+    <!-- SURPRISE CHIT - NOT ALERT BOX -->
+    <div id="chitBg" class="chit-bg" onclick="closeChit()">
+        <div class="chit" onclick="event.stopPropagation()">
+            <h2>💌 Surprise Chit For Mummy</h2>
+            <p>Dear Mummy,<br><br>
+                You are our SUPERSTAR! You make every day brighter, every moment magical.<br><br>
+                Thank you for all your love, your sacrifices, your smile.<br><br>
+                <b>We love you forever and ever. Happy Birthday!</b><br><br>
+                — Vrishank Garg ❤️
+            </p>
+            <button class="close" onclick="closeChit()">Close Chit ❤️</button>
+        </div>
     </div>
 
     <p style="padding:20px;color:#999">Made with love, just for Mummy • 13th December</p>
 
     <script>
+        function openChit() {
+            document.getElementById('chitBg').style.display = 'flex';
+            for (let i = 0; i < 40; i++) {
+                let c = document.createElement('div'); c.className = 'confetti'; c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸'][i % 5];
+                c.style.left = Math.random() * 90 + 'vw'; c.style.top = '-20px'; document.body.appendChild(c);
+                let y = 0; let t = setInterval(() => { y += 5; c.style.top = y + 'px'; if (y > window.innerHeight) { clearInterval(t); c.remove() } }, 20);
+            }
+        }
+        function closeChit() { document.getElementById('chitBg').style.display = 'none' }
         document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => { if (e.ctrlKey && (e.key == 's' || e.key == 'u' || e.key == 'c')) e.preventDefault(); });
-        function surprise() { alert('Happy 38th Birthday Mummy! ⭐❤️ You are our SUPERSTAR!') }
     </script>
-
 </body>
 
 </html>
