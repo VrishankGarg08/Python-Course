@@ -20,18 +20,18 @@
 
         .top {
             background: linear-gradient(180deg, #ffd6e0, #ffe8c5);
-            padding: 35px 20px
+            padding: 50px 20px
         }
 
         .top .small {
             letter-spacing: 2px;
             color: #a63a5a;
             font-weight: bold;
-            font-size: 14px
+            font-size: 20px
         }
 
         h1 {
-            font-size: 56px;
+            font-size: 78px;
             line-height: 1.05
         }
 
@@ -40,70 +40,78 @@
         }
 
         .queen {
-            font-size: 20px;
+            font-size: 26px;
             color: #6e2a4a;
-            margin: 10px 0
+            margin: 15px 0
         }
 
         .magical {
             font-weight: bold;
-            font-size: 18px;
+            font-size: 24px;
             color: #5a3a4a
         }
 
         .pill {
             display: inline-block;
             background: #fff;
-            padding: 12px 26px;
+            padding: 16px 34px;
             border-radius: 30px;
-            margin: 15px 0;
+            margin: 20px 0;
             color: #a63a5a;
-            font-weight: bold
+            font-weight: bold;
+            font-size: 20px
         }
 
         .amazing {
             color: #c99600;
             font-weight: bold;
-            font-size: 14px
+            font-size: 18px
         }
 
         .gallery {
-            padding: 15px;
+            padding: 20px;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            max-width: 1000px;
+            gap: 16px;
+            max-width: 1200px;
             margin: auto
         }
 
         .card {
             background: #fff;
-            padding: 20px 10px;
-            border-radius: 12px;
-            font-size: 50px
+            padding: 12px;
+            border-radius: 16px
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px
         }
 
         .card p {
-            padding: 8px 0;
+            padding: 12px 0;
             font-weight: bold;
             color: #a63a5a;
-            font-size: 14px
+            font-size: 18px
         }
 
         .letter {
             background: #fff;
-            padding: 30px;
-            max-width: 800px;
-            margin: 20px auto;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 25px auto;
             border-radius: 20px
         }
 
         .letter h2 {
-            color: #f04a85
+            color: #f04a85;
+            font-size: 32px
         }
 
         .letter p {
-            font-size: 17px;
+            font-size: 21px;
             line-height: 1.6
         }
 
@@ -111,10 +119,10 @@
             background: #ff5a8a;
             color: #fff;
             border: none;
-            padding: 16px 32px;
+            padding: 20px 40px;
             border-radius: 30px;
-            font-size: 18px;
-            margin: 20px;
+            font-size: 22px;
+            margin: 25px;
             cursor: pointer;
             font-family: 'Comic Sans MS', cursive
         }
@@ -134,9 +142,9 @@
 
         .chit {
             background: #fff;
-            max-width: 500px;
+            max-width: 600px;
             border-radius: 20px;
-            padding: 30px;
+            padding: 40px;
             border: 3px solid #ff5a8a
         }
 
@@ -193,16 +201,16 @@
     <div id="chitBg" class="chit-bg" onclick="closeChit()">
         <div class="chit" onclick="event.stopPropagation()">
             <h2>💌 Surprise Chit For Mummy</h2>
-            <p style="text-align:left;font-size:18px;line-height:1.6;margin:15px 0">Dear Mummy,<br><br>You are our
+            <p style="text-align:left;font-size:22px;line-height:1.6;margin:15px 0">Dear Mummy,<br><br>You are our
                 SUPERSTAR! You make every day brighter, every moment magical.<br><br>Thank you for all your love, your
                 sacrifices, your smile.<br><br><b>We love you forever and ever. Happy Birthday!</b><br><br>— Vrishank
                 Garg ❤️</p>
             <button onclick="closeChit()">Close Chit ❤️</button>
         </div>
     </div>
-    <p style="padding:20px;font-weight:bold">With All Our Love, Vrishank Garg ❤️</p>
+    <p style="padding:25px;font-weight:bold;font-size:21px">With All Our Love, Vrishank Garg ❤️</p>
     <script>
-        function openChit() { document.getElementById('chitBg').style.display = 'flex'; for (let i = 0; i < 50; i++) { let c = document.createElement('div'); c.className = 'confetti'; c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸', '🎈'][i % 6]; c.style.left = Math.random() * 95 + 'vw'; c.style.animationDelay = (Math.random() * 1.5) + 's'; c.style.animationDuration = (2 + Math.random() * 2.5) + 's'; c.style.fontSize = (20 + Math.random() * 20) + 'px'; document.body.appendChild(c); setTimeout(function () { c.remove() }, 5000); } }
+        function openChit() { document.getElementById('chitBg').style.display = 'flex'; for (let i = 0; i < 50; i++) { let c = document.createElement('div'); c.className = 'confetti'; c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸', '🎈'][i % 6]; c.style.left = Math.random() * 95 + 'vw'; c.style.animationDelay = (Math.random() * 1.5) + 's'; c.style.animationDuration = (2 + Math.random() * 2.5) + 's'; c.style.fontSize = (26 + Math.random() * 20) + 'px'; document.body.appendChild(c); setTimeout(function () { c.remove() }, 5000); } }
         function closeChit() { document.getElementById('chitBg').style.display = 'none' }
     </script>
 </body>
