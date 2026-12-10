@@ -12,17 +12,36 @@
         }
 
         body {
-            font-family: Georgia, serif;
             background: #fff7eb;
             text-align: center;
-            color: #333;
+            font-family: Georgia, serif;
             -webkit-user-select: none;
             user-select: none
         }
 
-        .hero {
+        img {
+            width: 100%;
+            max-width: 900px;
+            display: block;
+            margin: auto;
+            pointer-events: none;
+            -webkit-user-drag: none
+        }
+
+        button {
+            background: #ff5a8a;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            margin: 20px;
+            cursor: pointer
+        }
+
+        .top {
             background: linear-gradient(180deg, #ffd6e0, #ffe8c5);
-            padding: 55px 20px 35px
+            padding: 40px 20px 20px
         }
 
         .small {
@@ -40,7 +59,8 @@
 
         h1 {
             font-size: 58px;
-            line-height: 1.05
+            line-height: 1.05;
+            color: #333
         }
 
         h1 span {
@@ -64,78 +84,12 @@
             font-weight: bold;
             font-size: 18px
         }
-
-        .hero-img {
-            width: 92%;
-            max-width: 800px;
-            background: #fff;
-            padding: 10px;
-            border: 4px solid #f5a800;
-            border-radius: 16px;
-            margin: 20px auto
-        }
-
-        .hero-img img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 10px;
-            pointer-events: none
-        }
-
-        .gallery {
-            padding: 20px 15px;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            max-width: 800px;
-            margin: auto
-        }
-
-        .card {
-            background: #fff;
-            padding: 10px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, .08)
-        }
-
-        .card img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            border-radius: 10px;
-            pointer-events: none
-        }
-
-        .card p {
-            padding: 12px;
-            font-weight: bold;
-            color: #a63a5a
-        }
-
-        .letter {
-            background: #fff;
-            padding: 30px;
-            border-radius: 20px;
-            text-align: left;
-            max-width: 800px;
-            margin: 20px auto
-        }
-
-        button {
-            background: #ff5a8a;
-            color: #fff;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 30px;
-            font-size: 18px
-        }
     </style>
 </head>
 
 <body oncontextmenu="return false" ondragstart="return false">
-    <div class="hero">
+
+    <div class="top">
         <p class="small">A LITTLE SURPRISE FROM YOUR FAMILY</p>
         <div class="star">SUPERSTAR</div>
         <p class="small">OF OUR FAMILY</p>
@@ -143,50 +97,31 @@
         <p class="age">Turning 38 • 13th December</p>
         <p>The Woman Who Makes Every Moment Magical</p>
         <div class="pill">38 YEARS OF BEING AMAZING</div>
-        <p style="font-weight:bold;font-size:20px">With all our love, Vrishank Garg</p><br>
-        <button onclick="surprise()">Click for a Birthday Surprise! 🎉</button>
+        <p style="font-weight:bold;font-size:20px">With all our love, Vrishank Garg</p>
     </div>
-    <div class="hero-img"><img src="PASTE_PHOTO_8_HERE">
-        <p style="padding:12px;font-weight:bold;color:#a63a5a">THE BIRTHDAY STAR — Mummy ⭐</p>
-    </div>
-    <h2 style="color:#a63a5a;padding:10px">8 SNAPSHOTS OF THE WOMAN WE CELEBRATE</h2>
-    <p>Moments With Mummy</p>
-    <div class="gallery">
-        <div class="card"><img src="PASTE_PHOTO_1_HERE">
-            <p>Sleeping Beauty ✨</p>
-        </div>
-        <div class="card"><img src="PASTE_PHOTO_2_HERE">
-            <p>Gorgeous Queen 👑</p>
-        </div>
-        <div class="card"><img src="PASTE_PHOTO_3_HERE">
-            <p>My Super Mummy ❤️</p>
-        </div>
-        <div class="card"><img src="PASTE_PHOTO_4_HERE">
-            <p>Dancing Beauty 💃</p>
-        </div>
-        <div class="card"><img src="PASTE_PHOTO_5_HERE">
-            <p>Gorgeous Soul 🌸</p>
-        </div>
-        <div class="card"><img src="PASTE_PHOTO_6_HERE">
-            <p>Natural Beauty 🌿</p>
-        </div>
-        <div class="card"><img src="PASTE_PHOTO_7_HERE">
-            <p>My Red Rose 🌹</p>
-        </div>
-        <div class="card"><img src="PASTE_PHOTO_8_HERE">
-            <p>My Sunshine ☀️</p>
-        </div>
-    </div>
-    <div class="letter">
+
+    <img src="website.png">
+
+    <button onclick="surprise()">Click for a Birthday Surprise! 🎉</button>
+
+    <div style="background:#fff;padding:30px;border-radius:20px;text-align:left;max-width:800px;margin:20px auto">
         <h2>Dear Mummy,</h2><br>
         <p>Happy 38th Birthday to the most extraordinary woman we know. Your laughter lights up our home, your kindness
             touches every heart, and your strength inspires us every single day.</p><br>
+        <p>38 years of love, laughter and magic — and we are so lucky to be a part of it.</p><br>
         <p><b>You are our superstar. Happy Birthday, Mummy! We love you forever.</b></p><br>
         <p>Happy 38th Birthday, Mummy!<br>For the best Mummy ever — 13th December ❤️<br><br>With all our
             love,<br><b>Vrishank Garg</b></p>
     </div>
+
     <p style="padding:20px;color:#999">Made with love, just for Mummy • 13th December</p>
-    <script>document.addEventListener('contextmenu', e => e.preventDefault()); function surprise() { alert('Happy 38th Birthday Mummy! ⭐❤️ You are our SUPERSTAR!') }</script>
+
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => { if (e.ctrlKey && (e.key == 's' || e.key == 'u' || e.key == 'c')) e.preventDefault(); });
+        function surprise() { alert('Happy 38th Birthday Mummy! ⭐❤️ You are our SUPERSTAR!') }
+    </script>
+
 </body>
 
 </html>
