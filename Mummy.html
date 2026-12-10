@@ -4,127 +4,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Happy Birthday Mummy</title>
+    <title>Happy Birthday Mummy - Our Superstar</title>
     <style>
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-box
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             background: #fff7eb;
             text-align: center;
-            font-family: 'Comic Sans MS', 'Comic Sans', cursive
+            font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+            color: #333;
+            overflow-x: hidden;
         }
 
         .top {
-            background: linear-gradient(180deg, #ffd6e0, #ffe8c5);
-            padding: 50px 20px
+            background: linear-gradient(180deg, #ffd6e0, #ffe8c5, #fff7eb);
+            padding: 60px 20px 40px 20px;
         }
 
         .top .small {
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             color: #a63a5a;
             font-weight: bold;
-            font-size: 20px
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .top .stars {
+            font-size: 36px;
+            letter-spacing: 10px;
+            margin: 10px 0;
         }
 
         h1 {
-            font-size: 78px;
-            line-height: 1.05
+            font-size: 115px;
+            line-height: 1.02;
+            color: #3a0a20;
+            text-shadow: 2px 2px 0px #fff;
         }
 
         h1 span {
-            color: #f04a85
+            color: #f04a85;
+            font-size: 115px;
         }
 
         .queen {
-            font-size: 26px;
+            font-size: 34px;
             color: #6e2a4a;
-            margin: 15px 0
+            margin: 20px 0 10px 0;
+            font-weight: bold;
         }
 
         .magical {
             font-weight: bold;
-            font-size: 24px;
-            color: #5a3a4a
+            font-size: 30px;
+            color: #5a3a4a;
+            margin: 10px 0;
         }
 
         .pill {
             display: inline-block;
             background: #fff;
-            padding: 16px 34px;
-            border-radius: 30px;
-            margin: 20px 0;
+            padding: 20px 45px;
+            border-radius: 40px;
+            margin: 25px 0 15px 0;
             color: #a63a5a;
             font-weight: bold;
-            font-size: 20px
+            font-size: 26px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+            border: 2px solid #ffd6e0;
         }
 
         .amazing {
             color: #c99600;
             font-weight: bold;
-            font-size: 18px
+            font-size: 22px;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .love-line {
+            font-size: 22px;
+            color: #555;
+            margin-top: 15px;
         }
 
         .gallery {
-            padding: 20px;
+            padding: 25px 20px;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            max-width: 1200px;
-            margin: auto
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1250px;
+            margin: auto;
         }
 
         .card {
             background: #fff;
-            padding: 12px;
-            border-radius: 16px
+            padding: 18px 18px 12px 18px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+            border: 3px solid #ffe8c5;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .card .emoji {
+            font-size: 110px;
+            display: block;
+            padding: 25px 0;
+            background: linear-gradient(180deg, #fff7eb, #ffd6e0);
+            border-radius: 18px;
         }
 
         .card img {
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 10px
+            border-radius: 14px;
         }
 
         .card p {
-            padding: 12px 0;
+            padding: 18px 0 10px 0;
             font-weight: bold;
             color: #a63a5a;
-            font-size: 18px
+            font-size: 28px;
+        }
+
+        .card .sub {
+            font-size: 18px;
+            color: #999;
+            font-weight: normal;
+            padding: 0 0 10px 0;
+        }
+
+        .button-wrap {
+            padding: 10px 0;
+        }
+
+        button.main-btn {
+            background: linear-gradient(90deg, #ff5a8a, #f04a85);
+            color: #fff;
+            border: none;
+            padding: 26px 55px;
+            border-radius: 40px;
+            font-size: 28px;
+            margin: 25px;
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive;
+            box-shadow: 0 10px 25px rgba(240, 74, 133, 0.4);
+        }
+
+        button.main-btn:hover {
+            transform: scale(1.05);
         }
 
         .letter {
             background: #fff;
-            padding: 40px;
-            max-width: 1000px;
+            padding: 50px 35px;
+            max-width: 1100px;
             margin: 25px auto;
-            border-radius: 20px
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 3px solid #ffd6e0;
+            text-align: center;
         }
 
         .letter h2 {
             color: #f04a85;
-            font-size: 32px
+            font-size: 46px;
+            margin-bottom: 15px;
         }
 
         .letter p {
-            font-size: 21px;
-            line-height: 1.6
+            font-size: 27px;
+            line-height: 1.7;
+            color: #444;
         }
 
-        button {
-            background: #ff5a8a;
-            color: #fff;
-            border: none;
-            padding: 20px 40px;
-            border-radius: 30px;
-            font-size: 22px;
-            margin: 25px;
-            cursor: pointer;
-            font-family: 'Comic Sans MS', cursive
+        .letter b {
+            color: #a63a5a;
+        }
+
+        .letter .heart {
+            font-size: 50px;
+            margin: 15px 0;
         }
 
         .chit-bg {
@@ -134,30 +207,121 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.65);
             justify-content: center;
             align-items: center;
-            padding: 20px
+            padding: 20px;
+            z-index: 999;
         }
 
         .chit {
             background: #fff;
-            max-width: 600px;
-            border-radius: 20px;
-            padding: 40px;
-            border: 3px solid #ff5a8a
+            max-width: 700px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 45px 35px;
+            border: 4px solid #ff5a8a;
+            text-align: center;
+            animation: pop 0.4s;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.7)
+            }
+
+            to {
+                transform: scale(1)
+            }
+        }
+
+        .chit h2 {
+            color: #f04a85;
+            font-size: 34px;
+        }
+
+        .chit p {
+            text-align: left;
+            font-size: 26px;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .chit button {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 30px;
+            font-size: 22px;
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive;
         }
 
         .confetti {
             position: fixed;
-            top: -40px;
+            top: -50px;
             animation: fall linear forwards;
-            z-index: 100
+            z-index: 1000;
+            pointer-events: none;
         }
 
         @keyframes fall {
             to {
-                transform: translateY(110vh) rotate(720deg)
+                transform: translateY(115vh) rotate(720deg);
+                opacity: 0.9;
+            }
+        }
+
+        .footer {
+            padding: 35px 20px 50px 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .footer span {
+            color: #f04a85;
+        }
+
+        @media(max-width:700px) {
+
+            h1,
+            h1 span {
+                font-size: 64px
+            }
+
+            .gallery {
+                grid-template-columns: 1fr
+            }
+
+            .top .small {
+                font-size: 20px
+            }
+
+            .queen {
+                font-size: 24px
+            }
+
+            .magical {
+                font-size: 22px
+            }
+
+            .pill {
+                font-size: 20px
+            }
+
+            .card p {
+                font-size: 24px
+            }
+
+            .letter p {
+                font-size: 22px
+            }
+
+            button.main-btn {
+                font-size: 22px;
+                padding: 20px 35px
             }
         }
     </style>
@@ -166,52 +330,95 @@
 <body>
     <div class="top">
         <p class="small">✨ A LITTLE SURPRISE FOR ✨</p>
+        <p class="stars">⭐ ⭐ ⭐ ⭐ ⭐</p>
         <h1>Happy Birthday<br><span>Mummy ❤️</span></h1>
         <p class="queen">— The Queen Of Our Hearts —</p>
         <p class="magical">You Make Every Moment Magical</p>
         <div class="pill">13th December • Vrishank Garg</div><br>
-        <p class="amazing">38 Years Of Being Amazing</p>
+        <p class="amazing">38 YEARS OF BEING AMAZING</p>
+        <p class="love-line">With all our love, forever and ever</p>
     </div>
     <div class="gallery">
-        <div class="card">😴<p>Sleeping Beauty</p>
+        <div class="card"><span class="emoji">😴</span>
+            <p>Sleeping Beauty</p>
+            <p class="sub">My Sweetest Dream</p>
         </div>
-        <div class="card">👑<p>Gorgeous Queen</p>
+        <div class="card"><span class="emoji">👑</span>
+            <p>Gorgeous Queen</p>
+            <p class="sub">Queen Of Our Home</p>
         </div>
-        <div class="card">❤️<p>My Super Mummy</p>
+        <div class="card"><span class="emoji">❤️</span>
+            <p>My Super Mummy</p>
+            <p class="sub">My Superhero</p>
         </div>
-        <div class="card">💃<p>Dancing Beauty</p>
+        <div class="card"><span class="emoji">💃</span>
+            <p>Dancing Beauty</p>
+            <p class="sub">Dancing Queen</p>
         </div>
-        <div class="card">🌸<p>Gorgeous Soul</p>
+        <div class="card"><span class="emoji">🌸</span>
+            <p>Gorgeous Soul</p>
+            <p class="sub">Beautiful Inside Out</p>
         </div>
-        <div class="card">🌿<p>Natural Beauty</p>
+        <div class="card"><span class="emoji">🌿</span>
+            <p>Natural Beauty</p>
+            <p class="sub">Naturally Gorgeous</p>
         </div>
-        <div class="card">🌹<p>My Red Rose</p>
+        <div class="card"><span class="emoji">🌹</span>
+            <p>My Red Rose</p>
+            <p class="sub">My Forever Rose</p>
         </div>
-        <div class="card">☀️<p>My Sunshine</p>
+        <div class="card"><span class="emoji">☀️</span>
+            <p>My Sunshine</p>
+            <p class="sub">My Bright Sunshine</p>
         </div>
     </div>
-    <button onclick="openChit()">Open Your Surprise Chit 💌</button>
+    <div class="button-wrap">
+        <button class="main-btn" onclick="openChit()">Open Your Surprise Chit 💌</button>
+    </div>
     <div class="letter">
-        <h2>Dear Mummy,</h2><br>
+        <div class="heart">❤️</div>
+        <h2>Dear Mummy,</h2>
+        <p>Happy 38th Birthday to the most extraordinary woman we know.</p>
+        <br>
         <p>Your laughter lights up our home, your kindness touches every heart, and your strength inspires us every
-            single day.</p><br>
-        <p><b>You Are Our Superstar. We Love You Forever. ❤️</b></p><br>
-        <p><b>With All Our Love, Vrishank Garg</b></p>
+            single day.</p>
+        <br>
+        <p><b>You Are Our Superstar. We Love You Forever.</b></p>
+        <br>
+        <p>Happy Birthday, Mummy! For the best Mummy ever — 13th December ❤️</p>
+        <br>
+        <p><b>With All Our Love,<br>Vrishank Garg</b></p>
     </div>
     <div id="chitBg" class="chit-bg" onclick="closeChit()">
         <div class="chit" onclick="event.stopPropagation()">
             <h2>💌 Surprise Chit For Mummy</h2>
-            <p style="text-align:left;font-size:22px;line-height:1.6;margin:15px 0">Dear Mummy,<br><br>You are our
-                SUPERSTAR! You make every day brighter, every moment magical.<br><br>Thank you for all your love, your
-                sacrifices, your smile.<br><br><b>We love you forever and ever. Happy Birthday!</b><br><br>— Vrishank
-                Garg ❤️</p>
+            <p>Dear Mummy,<br><br>You are our SUPERSTAR! You make every day brighter, every moment magical.<br><br>Thank
+                you for all your love, your sacrifices, your smile.<br><br><b>We love you forever and ever. Happy
+                    Birthday!</b><br><br>— Vrishank Garg ❤️</p>
             <button onclick="closeChit()">Close Chit ❤️</button>
         </div>
     </div>
-    <p style="padding:25px;font-weight:bold;font-size:21px">With All Our Love, Vrishank Garg ❤️</p>
+    <div class="footer">With All Our Love, <span>Vrishank Garg ❤️</span><br>13th December • Made With Love Just For
+        Mummy</div>
     <script>
-        function openChit() { document.getElementById('chitBg').style.display = 'flex'; for (let i = 0; i < 50; i++) { let c = document.createElement('div'); c.className = 'confetti'; c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸', '🎈'][i % 6]; c.style.left = Math.random() * 95 + 'vw'; c.style.animationDelay = (Math.random() * 1.5) + 's'; c.style.animationDuration = (2 + Math.random() * 2.5) + 's'; c.style.fontSize = (26 + Math.random() * 20) + 'px'; document.body.appendChild(c); setTimeout(function () { c.remove() }, 5000); } }
-        function closeChit() { document.getElementById('chitBg').style.display = 'none' }
+        function openChit() {
+            document.getElementById('chitBg').style.display = 'flex';
+            for (let i = 0; i < 60; i++) {
+                let c = document.createElement('div');
+                c.className = 'confetti';
+                c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸', '🎈'][i % 6];
+                c.style.left = Math.random() * 95 + 'vw';
+                c.style.animationDelay = (Math.random() * 1.5) + 's';
+                c.style.animationDuration = (2 + Math.random() * 2.5) + 's';
+                c.style.fontSize = (30 + Math.random() * 25) + 'px';
+                document.body.appendChild(c);
+                setTimeout(function () { c.remove() }, 5500);
+            }
+        }
+        function closeChit() {
+            document.getElementById('chitBg').style.display = 'none';
+        }
+        document.addEventListener('contextmenu', function (e) { e.preventDefault() });
     </script>
 </body>
 
