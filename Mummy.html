@@ -1,52 +1,37 @@
-import base64
-
-def b(p):
-with open(p, "rb") as f:
-return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
-
-p1 = b("photo1.jpg")
-p2 = b("photo2.jpg")
-p3 = b("photo3.jpg")
-p4 = b("photo4.jpg")
-p5 = b("photo5.jpg")
-p6 = b("photo6.jpg")
-p7 = b("photo7.jpg")
-p8 = b("photo8.jpg")
-
-html = """
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Happy Birthday Mummy - Our Superstar</title>
+    <title>Happy Birthday Mummy</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
         body {
             background: #fff7eb;
             text-align: center;
-            font-family: Georgia, serif
+            font-family: 'Comic Sans MS', 'Comic Sans', cursive
         }
 
         .top {
             background: linear-gradient(180deg, #ffd6e0, #ffe8c5);
-            padding: 45px 20px 25px
+            padding: 35px 20px
         }
 
-        .small {
+        .top .small {
             letter-spacing: 2px;
             color: #a63a5a;
-            font-weight: bold
-        }
-
-        .star {
-            color: #e8a800;
-            font-size: 46px;
-            font-weight: 900
+            font-weight: bold;
+            font-size: 14px
         }
 
         h1 {
-            font-size: 58px;
+            font-size: 56px;
             line-height: 1.05
         }
 
@@ -54,48 +39,72 @@ html = """
             color: #f04a85
         }
 
-        .date {
-            font-size: 26px;
+        .queen {
+            font-size: 20px;
+            color: #6e2a4a;
+            margin: 10px 0
+        }
+
+        .magical {
             font-weight: bold;
-            color: #6e2a4a
+            font-size: 18px;
+            color: #5a3a4a
         }
 
         .pill {
             display: inline-block;
             background: #fff;
-            padding: 13px 26px;
+            padding: 12px 26px;
             border-radius: 30px;
             margin: 15px 0;
             color: #a63a5a;
             font-weight: bold
         }
 
+        .amazing {
+            color: #c99600;
+            font-weight: bold;
+            font-size: 14px
+        }
+
         .gallery {
-            padding: 20px;
+            padding: 15px;
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            max-width: 800px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 1000px;
             margin: auto
         }
 
         .card {
             background: #fff;
-            padding: 10px;
-            border-radius: 14px
-        }
-
-        .card img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 10px
+            padding: 20px 10px;
+            border-radius: 12px;
+            font-size: 50px
         }
 
         .card p {
-            padding: 12px;
+            padding: 8px 0;
             font-weight: bold;
-            color: #a63a5a
+            color: #a63a5a;
+            font-size: 14px
+        }
+
+        .letter {
+            background: #fff;
+            padding: 30px;
+            max-width: 800px;
+            margin: 20px auto;
+            border-radius: 20px
+        }
+
+        .letter h2 {
+            color: #f04a85
+        }
+
+        .letter p {
+            font-size: 17px;
+            line-height: 1.6
         }
 
         button {
@@ -106,7 +115,8 @@ html = """
             border-radius: 30px;
             font-size: 18px;
             margin: 20px;
-            cursor: pointer
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive
         }
 
         .chit-bg {
@@ -118,7 +128,8 @@ html = """
             height: 100%;
             background: rgba(0, 0, 0, 0.6);
             justify-content: center;
-            align-items: center
+            align-items: center;
+            padding: 20px
         }
 
         .chit {
@@ -132,7 +143,8 @@ html = """
         .confetti {
             position: fixed;
             top: -40px;
-            animation: fall linear forwards
+            animation: fall linear forwards;
+            z-index: 100
         }
 
         @keyframes fall {
@@ -145,88 +157,54 @@ html = """
 
 <body>
     <div class="top">
-        <p class="small">A LITTLE SURPRISE FOR OUR SUPERSTAR</p>
-        <div class="star">SUPERSTAR</div>
-        <h1>Happy Birthday,<br><span>Mummy ❤️</span></h1>
-        <p class="date">13th December</p>
-        <p>The Woman Who Makes Every Moment Magical</p>
-        <div class="pill">38 YEARS OF BEING AMAZING</div>
-        <p><b>With all our love, Vrishank Garg</b></p>
+        <p class="small">✨ A LITTLE SURPRISE FOR ✨</p>
+        <h1>Happy Birthday<br><span>Mummy ❤️</span></h1>
+        <p class="queen">— The Queen Of Our Hearts —</p>
+        <p class="magical">You Make Every Moment Magical</p>
+        <div class="pill">13th December • Vrishank Garg</div><br>
+        <p class="amazing">38 Years Of Being Amazing</p>
     </div>
     <div class="gallery">
-        <div class="card"><img src="__P1__">
-            <p>Sleeping Beauty ✨</p>
+        <div class="card">😴<p>Sleeping Beauty</p>
         </div>
-        <div class="card"><img src="__P2__">
-            <p>Gorgeous Queen 👑</p>
+        <div class="card">👑<p>Gorgeous Queen</p>
         </div>
-        <div class="card"><img src="__P3__">
-            <p>My Super Mummy ❤️</p>
+        <div class="card">❤️<p>My Super Mummy</p>
         </div>
-        <div class="card"><img src="__P4__">
-            <p>Dancing Beauty 💃</p>
+        <div class="card">💃<p>Dancing Beauty</p>
         </div>
-        <div class="card"><img src="__P5__">
-            <p>Gorgeous Soul 🌸</p>
+        <div class="card">🌸<p>Gorgeous Soul</p>
         </div>
-        <div class="card"><img src="__P6__">
-            <p>Natural Beauty 🌿</p>
+        <div class="card">🌿<p>Natural Beauty</p>
         </div>
-        <div class="card"><img src="__P7__">
-            <p>My Red Rose 🌹</p>
+        <div class="card">🌹<p>My Red Rose</p>
         </div>
-        <div class="card"><img src="__P8__">
-            <p>My Sunshine ☀️</p>
+        <div class="card">☀️<p>My Sunshine</p>
         </div>
     </div>
     <button onclick="openChit()">Open Your Surprise Chit 💌</button>
-    <div style="background:#fff;padding:30px;border-radius:20px;text-align:left;max-width:800px;margin:20px auto">
+    <div class="letter">
         <h2>Dear Mummy,</h2><br>
-        <p>Happy 38th Birthday to the most extraordinary woman we know. Your laughter lights up our home, your kindness
-            touches every heart, and your strength inspires us every single day.</p><br>
-        <p><b>You are our superstar. Happy Birthday, Mummy! We love you forever.</b></p><br>
-        <p>Happy Birthday, Mummy!<br>For the best Mummy ever — 13th December ❤️<br><br>With all our love,<br><b>Vrishank
-                Garg</b></p>
+        <p>Your laughter lights up our home, your kindness touches every heart, and your strength inspires us every
+            single day.</p><br>
+        <p><b>You Are Our Superstar. We Love You Forever. ❤️</b></p><br>
+        <p><b>With All Our Love, Vrishank Garg</b></p>
     </div>
     <div id="chitBg" class="chit-bg" onclick="closeChit()">
-        <div class="chit">
-            <h2>Surprise Chit For Mummy</h2>
-            <p>Dear Mummy,<br><br>You are our SUPERSTAR! You make every day brighter.<br><br><b>We love you forever and
-                    ever. Happy Birthday!</b><br><br>— Vrishank Garg ❤️</p>
+        <div class="chit" onclick="event.stopPropagation()">
+            <h2>💌 Surprise Chit For Mummy</h2>
+            <p style="text-align:left;font-size:18px;line-height:1.6;margin:15px 0">Dear Mummy,<br><br>You are our
+                SUPERSTAR! You make every day brighter, every moment magical.<br><br>Thank you for all your love, your
+                sacrifices, your smile.<br><br><b>We love you forever and ever. Happy Birthday!</b><br><br>— Vrishank
+                Garg ❤️</p>
             <button onclick="closeChit()">Close Chit ❤️</button>
         </div>
     </div>
-    <p>Made with love, just for Mummy • 13th December</p>
+    <p style="padding:20px;font-weight:bold">With All Our Love, Vrishank Garg ❤️</p>
     <script>
-        function openChit() {
-            document.getElementById('chitBg').style.display = 'flex';
-            for (let i = 0; i < 50; i++) {
-                let c = document.createElement('div');
-                c.className = 'confetti';
-                c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸', '🎈'][i % 6];
-                c.style.left = Math.random() * 95 + 'vw';
-                c.style.animationDelay = (Math.random() * 1.5) + 's';
-                c.style.animationDuration = (2 + Math.random() * 2.5) + 's';
-                c.style.fontSize = (20 + Math.random() * 20) + 'px';
-                document.body.appendChild(c);
-                setTimeout(function () { c.remove() }, 5000);
-            }
-        }
+        function openChit() { document.getElementById('chitBg').style.display = 'flex'; for (let i = 0; i < 50; i++) { let c = document.createElement('div'); c.className = 'confetti'; c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸', '🎈'][i % 6]; c.style.left = Math.random() * 95 + 'vw'; c.style.animationDelay = (Math.random() * 1.5) + 's'; c.style.animationDuration = (2 + Math.random() * 2.5) + 's'; c.style.fontSize = (20 + Math.random() * 20) + 'px'; document.body.appendChild(c); setTimeout(function () { c.remove() }, 5000); } }
         function closeChit() { document.getElementById('chitBg').style.display = 'none' }
     </script>
 </body>
 
 </html>
-"""
-
-html = html.replace("__P1__", p1)
-html = html.replace("__P2__", p2)
-html = html.replace("__P3__", p3)
-html = html.replace("__P4__", p4)
-html = html.replace("__P5__", p5)
-html = html.replace("__P6__", p6)
-html = html.replace("__P7__", p7)
-html = html.replace("__P8__", p8)
-
-open("index.html", "w", encoding="utf-8").write(html)
-print("DONE - Base64 index.html created, NO image files needed!")
