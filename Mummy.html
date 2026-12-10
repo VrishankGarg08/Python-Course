@@ -1,22 +1,31 @@
+import base64
+
+def b(p):
+with open(p, "rb") as f:
+return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
+
+p1 = b("photo1.jpg")
+p2 = b("photo2.jpg")
+p3 = b("photo3.jpg")
+p4 = b("photo4.jpg")
+p5 = b("photo5.jpg")
+p6 = b("photo6.jpg")
+p7 = b("photo7.jpg")
+p8 = b("photo8.jpg")
+
+html = """
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Happy Birthday Mummy - Our Superstar</title>
     <style>
-        * {
-            margin: 0;
-            box-sizing: border-box
-        }
-
         body {
             background: #fff7eb;
             text-align: center;
-            font-family: Georgia, serif;
-            -webkit-user-select: none;
-            user-select: none
+            font-family: Georgia, serif
         }
 
         .top {
@@ -27,8 +36,7 @@
         .small {
             letter-spacing: 2px;
             color: #a63a5a;
-            font-weight: bold;
-            font-size: 14px
+            font-weight: bold
         }
 
         .star {
@@ -49,8 +57,7 @@
         .date {
             font-size: 26px;
             font-weight: bold;
-            color: #6e2a4a;
-            margin: 12px 0
+            color: #6e2a4a
         }
 
         .pill {
@@ -63,12 +70,32 @@
             font-weight: bold
         }
 
-        img.main {
+        .gallery {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 800px;
+            margin: auto
+        }
+
+        .card {
+            background: #fff;
+            padding: 10px;
+            border-radius: 14px
+        }
+
+        .card img {
             width: 100%;
-            max-width: 900px;
+            height: auto;
             display: block;
-            margin: auto;
-            pointer-events: none
+            border-radius: 10px
+        }
+
+        .card p {
+            padding: 12px;
+            font-weight: bold;
+            color: #a63a5a
         }
 
         button {
@@ -90,66 +117,33 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 0, 0, 0.6);
-            z-index: 99;
             justify-content: center;
-            align-items: center;
-            padding: 20px
+            align-items: center
         }
 
         .chit {
             background: #fff;
-            width: 100%;
             max-width: 500px;
             border-radius: 20px;
             padding: 30px;
-            text-align: center;
-            border: 3px solid #ff5a8a;
-            animation: pop .4s
-        }
-
-        @keyframes pop {
-            from {
-                transform: scale(.7)
-            }
-
-            to {
-                transform: scale(1)
-            }
-        }
-
-        .chit h2 {
-            color: #f04a85;
-            font-size: 26px
-        }
-
-        .chit p {
-            font-size: 18px;
-            line-height: 1.6;
-            margin: 15px 0;
-            text-align: left
-        }
-
-        .close {
-            background: #333;
-            color: #fff;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 25px;
-            margin-top: 10px;
-            cursor: pointer
+            border: 3px solid #ff5a8a
         }
 
         .confetti {
             position: fixed;
-            font-size: 30px;
-            z-index: 100;
-            pointer-events: none
+            top: -40px;
+            animation: fall linear forwards
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg)
+            }
         }
     </style>
 </head>
 
-<body oncontextmenu="return false">
-
+<body>
     <div class="top">
         <p class="small">A LITTLE SURPRISE FOR OUR SUPERSTAR</p>
         <div class="star">SUPERSTAR</div>
@@ -157,13 +151,35 @@
         <p class="date">13th December</p>
         <p>The Woman Who Makes Every Moment Magical</p>
         <div class="pill">38 YEARS OF BEING AMAZING</div>
-        <p style="font-weight:bold;font-size:20px">With all our love, Vrishank Garg</p>
+        <p><b>With all our love, Vrishank Garg</b></p>
     </div>
-
-    <img class="main" src="website.png">
-
+    <div class="gallery">
+        <div class="card"><img src="__P1__">
+            <p>Sleeping Beauty ✨</p>
+        </div>
+        <div class="card"><img src="__P2__">
+            <p>Gorgeous Queen 👑</p>
+        </div>
+        <div class="card"><img src="__P3__">
+            <p>My Super Mummy ❤️</p>
+        </div>
+        <div class="card"><img src="__P4__">
+            <p>Dancing Beauty 💃</p>
+        </div>
+        <div class="card"><img src="__P5__">
+            <p>Gorgeous Soul 🌸</p>
+        </div>
+        <div class="card"><img src="__P6__">
+            <p>Natural Beauty 🌿</p>
+        </div>
+        <div class="card"><img src="__P7__">
+            <p>My Red Rose 🌹</p>
+        </div>
+        <div class="card"><img src="__P8__">
+            <p>My Sunshine ☀️</p>
+        </div>
+    </div>
     <button onclick="openChit()">Open Your Surprise Chit 💌</button>
-
     <div style="background:#fff;padding:30px;border-radius:20px;text-align:left;max-width:800px;margin:20px auto">
         <h2>Dear Mummy,</h2><br>
         <p>Happy 38th Birthday to the most extraordinary woman we know. Your laughter lights up our home, your kindness
@@ -172,35 +188,45 @@
         <p>Happy Birthday, Mummy!<br>For the best Mummy ever — 13th December ❤️<br><br>With all our love,<br><b>Vrishank
                 Garg</b></p>
     </div>
-
-    <!-- SURPRISE CHIT - NOT ALERT BOX -->
     <div id="chitBg" class="chit-bg" onclick="closeChit()">
-        <div class="chit" onclick="event.stopPropagation()">
-            <h2>💌 Surprise Chit For Mummy</h2>
-            <p>Dear Mummy,<br><br>
-                You are our SUPERSTAR! You make every day brighter, every moment magical.<br><br>
-                Thank you for all your love, your sacrifices, your smile.<br><br>
-                <b>We love you forever and ever. Happy Birthday!</b><br><br>
-                — Vrishank Garg ❤️
-            </p>
-            <button class="close" onclick="closeChit()">Close Chit ❤️</button>
+        <div class="chit">
+            <h2>Surprise Chit For Mummy</h2>
+            <p>Dear Mummy,<br><br>You are our SUPERSTAR! You make every day brighter.<br><br><b>We love you forever and
+                    ever. Happy Birthday!</b><br><br>— Vrishank Garg ❤️</p>
+            <button onclick="closeChit()">Close Chit ❤️</button>
         </div>
     </div>
-
-    <p style="padding:20px;color:#999">Made with love, just for Mummy • 13th December</p>
-
+    <p>Made with love, just for Mummy • 13th December</p>
     <script>
         function openChit() {
             document.getElementById('chitBg').style.display = 'flex';
-            for (let i = 0; i < 40; i++) {
-                let c = document.createElement('div'); c.className = 'confetti'; c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸'][i % 5];
-                c.style.left = Math.random() * 90 + 'vw'; c.style.top = '-20px'; document.body.appendChild(c);
-                let y = 0; let t = setInterval(() => { y += 5; c.style.top = y + 'px'; if (y > window.innerHeight) { clearInterval(t); c.remove() } }, 20);
+            for (let i = 0; i < 50; i++) {
+                let c = document.createElement('div');
+                c.className = 'confetti';
+                c.innerHTML = ['🎉', '❤️', '⭐', '🎂', '🌸', '🎈'][i % 6];
+                c.style.left = Math.random() * 95 + 'vw';
+                c.style.animationDelay = (Math.random() * 1.5) + 's';
+                c.style.animationDuration = (2 + Math.random() * 2.5) + 's';
+                c.style.fontSize = (20 + Math.random() * 20) + 'px';
+                document.body.appendChild(c);
+                setTimeout(function () { c.remove() }, 5000);
             }
         }
         function closeChit() { document.getElementById('chitBg').style.display = 'none' }
-        document.addEventListener('contextmenu', e => e.preventDefault());
     </script>
 </body>
 
 </html>
+"""
+
+html = html.replace("__P1__", p1)
+html = html.replace("__P2__", p2)
+html = html.replace("__P3__", p3)
+html = html.replace("__P4__", p4)
+html = html.replace("__P5__", p5)
+html = html.replace("__P6__", p6)
+html = html.replace("__P7__", p7)
+html = html.replace("__P8__", p8)
+
+open("index.html", "w", encoding="utf-8").write(html)
+print("DONE - Base64 index.html created, NO image files needed!")
