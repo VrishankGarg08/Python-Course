@@ -17,7 +17,7 @@ BACKGROUND = pygame.image.load("Spaceship_Background.png")
 pygame.display.set_caption("SPACE INVADER(VRISHANK GARG'S VERSION)")
 ICON = pygame.image.load("ICON.png")
 pygame.display.set_icon(ICON)
-PLAYER_SPACESHIP = pygame.image.load("MY_SPACESHIP.png")
+PLAYER_SPACESHIP = pygame.image.load('MY_SPACESHIP.png')
 PLAYER_X = PLAYER_START_X
 PLAYER_Y = PLAYER_START_Y
 PLAYER_X_CHANGE = 0
@@ -50,12 +50,59 @@ def show_score(x,y):
 def game_over_TEXT(x,y):
     OVER_TEXT = FONT.render("GAME OVER.... YOU ARE DEAD !",True,(255,255,255))
     SCREEN.blit(OVER_TEXT,(x,y))
-def player(x,y):
+def Player(x,y):
     SCREEN.blit(PLAYER_SPACESHIP,(x,y))
-def enemy(x,y,i):
+def Enemy(x,y,i):
     SCREEN.blit(ENEMY_IMAGE[i],(x,y))
 def fire_bullet(x,y):
     global BULLET_STATE
     BULLET_STATE = "fire"
     SCREEN.blit(BULLET_IMAGE,(x + 16 ,y + 10))
-    
+def Is_collision(ENEMY_X,ENEMY_Y,BULLET_X,BULLET_Y):
+    DISTANCE = math.sqrt((ENEMY_X-BULLET_X)**2 + (ENEMY_Y - BULLET_Y)**2)
+    return DISTANCE < COLLISION_DISTANCE
+RUNNING = True
+while RUNNING:
+    SCREEN.fill((0,0,0))
+    SCREEN.blit((BACKGROUND,(0,0)))
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            RUNNING = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT:
+                PLAYER_X_CHANGE = -5
+            if event.key == pygame.K_RIGHT:
+                PLAYER_X_CHANGE = 5
+            if event.key == pygame.K_SPACE and BULLET_STATE == "ready":
+                BULLET_X = PLAYER_X
+                fire_bullet(BULLET_X,BULLET_Y)
+        if event.type == pygame.KEYUP and event.key in [pygame.K_LEFT,pygame.K_RIGHT]:
+            PLAYER_X_CHANGE = 0
+    PLAYER_X += PLAYER_X_CHANGE
+    PLAYER_X = max(0,min( PLAYER_X,SCREEN_WIDTH- 64 ))
+    for i in range(ENEMY_COUNT):
+        if ENEMY_Y[i] > 340 :
+            for j in range(ENEMY_COUNT):
+                ENEMY_Y[j] = 2000
+            game_over_TEXT()
+            break
+        ENEMY_X[i] += ENEMY_X_CHANGE[i]
+        if ENEMY_X[i] <= 0 or ENEMY_X[i] >= SCREEN_WIDTH -64:
+            ENEMY_X_CHANGE[i] *= -1
+            ENEMY_Y[i] += ENEMY_Y_CHANGE[i] 
+        if Is_collision(ENEMY_X[i],ENEMY_Y[i],BULLET_X,BULLET_X):
+            BULLET_Y = PLAYER_START_Y
+            BULLET_STATE = "ready" 
+            SCORE_VALUE += 1
+            ENEMY_X[i] = random.randint(0,SCREEN_WIDTH - 64 )
+            ENEMY_Y[i] = random.randint(ENEMY_START_Y_MIN,ENEMY_START_Y_MAX)
+        Enemy(ENEMY_X[i],ENEMY_Y[i],i)
+    if BULLET_Y <= 0 :
+        BULLET_Y = PLAYER_START_Y
+        BULLET_STATE = "ready"
+    elif BULLET_STATE == "fire":
+        fire_bullet(BULLET_X,BULLET_Y) 
+        BULLET_Y -= BULLET_Y_CHANGE
+    Player(PLAYER_X,PLAYER_Y)
+    show_score(TEXT_X,TEXT_Y)
+    pygame.display.update()
