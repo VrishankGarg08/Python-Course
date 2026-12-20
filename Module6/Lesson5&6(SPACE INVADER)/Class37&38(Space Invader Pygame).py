@@ -58,3 +58,4 @@ def fire_bullet(x,y):
     global BULLET_STATE
     BULLET_STATE = "fire"
     SCREEN.blit(BULLET_IMAGE,(x + 16 ,y + 10))
+    
