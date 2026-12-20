@@ -17,7 +17,7 @@ BACKGROUND = pygame.image.load("Spaceship_Background.png")
 pygame.display.set_caption("SPACE INVADER(VRISHANK GARG'S VERSION)")
 ICON = pygame.image.load("ICON.png")
 pygame.display.set_icon(ICON)
-PLAYER_SPACESHIP = pygame.image.load('MY_SPACESHIP.png')
+PLAYER_SPACESHIP = pygame.image.load("MY_SPACESHIP.png")
 PLAYER_X = PLAYER_START_X
 PLAYER_Y = PLAYER_START_Y
 PLAYER_X_CHANGE = 0
