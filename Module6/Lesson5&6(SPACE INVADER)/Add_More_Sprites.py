@@ -3,7 +3,7 @@ import random
 import pygame
 pygame.init()
 Screen = pygame.display.set_mode((800, 500))
-pygame.display.set_caption("Add more Sprites")
+pygame.display.set_caption("Add More Sprites")
 Background = pygame.image.load("Background.png")
 PlayerImg = pygame.image.load("MY_SPACESHIP.png")
 EnemyImg = pygame.image.load("ENEMY_SPACESHIP.png")
@@ -14,14 +14,14 @@ PlayerY = 380
 PlayerX_Change = 0
 PlayerY_Change = 0
 Score = 0
-# TODO 1: Make 7 enemies
+# 1: Make 7 enemies
 Num_Of_Enemies = 7
 EnemyX = []
 EnemyY = []
 for I in range(Num_Of_Enemies):
     EnemyX.append(random.randint(0, 736))
     EnemyY.append(random.randint(50, 400))
-# TODO 2: Collision Function
+# 2: Collision Function
 def IsCollision(X1, Y1, X2, Y2):
     Distance = math.sqrt((X1 - X2) ** 2 + (Y1 - Y2) ** 2)
     if Distance < 40:
@@ -31,23 +31,24 @@ def IsCollision(X1, Y1, X2, Y2):
 Running = True
 while Running:
     Screen.blit(Background, (0, 0))
+    # 3: Keyboard Controls
     for Event in pygame.event.get():
         if Event.type == pygame.QUIT:
             Running = False
-        # TODO 3: Keyboard Controls
-        if Event.type == pygame.KEYDOWN:
-            if Event.key == pygame.K_LEFT:
-                PlayerX_Change = -5
-            if Event.key == pygame.K_RIGHT:
-                PlayerX_Change = 5
-            if Event.key == pygame.K_UP:
-                PlayerY_Change = -5
-            if Event.key == pygame.K_DOWN:
-                PlayerY_Change = 5
-        if Event.type == pygame.KEYUP:
-            PlayerX_Change = 0
-            PlayerY_Change = 0
-    # TODO 4: Move Player
+    Keys = pygame.key.get_pressed()
+    if Keys[pygame.K_LEFT]:
+        PlayerX_Change = -5
+    elif Keys[pygame.K_RIGHT]:
+        PlayerX_Change = 5
+    else:
+        PlayerX_Change = 0
+    if Keys[pygame.K_UP]:
+        PlayerY_Change = -5
+    elif Keys[pygame.K_DOWN]:
+        PlayerY_Change = 5
+    else:
+        PlayerY_Change = 0
+    # 4: Move Player
     PlayerX = PlayerX + PlayerX_Change
     PlayerY = PlayerY + PlayerY_Change
     # Keep Player Inside Window
@@ -59,7 +60,7 @@ while Running:
         PlayerY = 0
     if PlayerY > 436:
         PlayerY = 436
-    # TODO 5: Check Enemies and Collisions
+    #5: Check Enemies and Collisions
     for I in range(Num_Of_Enemies):
         if IsCollision(PlayerX, PlayerY, EnemyX[I], EnemyY[I]):
             Score = Score + 1
@@ -69,6 +70,7 @@ while Running:
     # Draw Player
     Screen.blit(PlayerImg, (PlayerX, PlayerY))
     # Display Score
-    Screen.blit(Font.render("Score : " + str(Score), True, (255, 255, 255)), (10, 10))
+    ScoreText = Font.render("Score : " + str(Score),True,(255, 255, 255))
+    Screen.blit(ScoreText, (10, 10))
     pygame.display.update()
 pygame.quit()
