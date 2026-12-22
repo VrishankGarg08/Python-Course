@@ -90,11 +90,11 @@ while RUNNING:
         if ENEMY_X[i] <= 0 or ENEMY_X[i] >= SCREEN_WIDTH -16:
             ENEMY_X_CHANGE[i] *= -1
             ENEMY_Y[i] += ENEMY_Y_CHANGE[i] 
-        if IS_COLLISION(ENEMY_X[i],ENEMY_Y[i],BULLET_X,BULLET_X):
+        if IS_COLLISION(ENEMY_X[i],ENEMY_Y[i],BULLET_X,BULLET_Y):
             BULLET_Y = PLAYER_START_Y
             BULLET_STATE = "ready" 
             SCORE_VALUE += 1
-            ENEMY_X[i] = random.randint(0,SCREEN_WIDTH - 16)
+            ENEMY_X[i] = random.randint(0,SCREEN_WIDTH - 50)
             ENEMY_Y[i] = random.randint(ENEMY_START_Y_MIN,ENEMY_START_Y_MAX)
         Enemy(ENEMY_X[i],ENEMY_Y[i],i)
     if BULLET_Y <= 0 :
