@@ -17,7 +17,7 @@ BACKGROUND = pygame.transform.scale(pygame.image.load("SPACESHIP_BACKGROUND.png"
 pygame.display.set_caption("SPACE INVADER")
 ICON = pygame.image.load("ICON.png")
 pygame.display.set_icon(ICON)
-PLAYER_SPACESHIP = pygame.transform.scale(pygame.image.load("MY_SPACESHIP.png"),(80,80))
+PLAYER_SPACESHIP = pygame.transform.scale(pygame.image.load("MY_SPACESHIP.png"),(100,100))
 PLAYER_X = PLAYER_START_X
 PLAYER_Y = PLAYER_START_Y
 PLAYER_X_CHANGE = 0
@@ -33,7 +33,7 @@ for _i in range(ENEMY_COUNT): # _i = THROW AWAY VARIABLE
     ENEMY_Y.append(random.randint(ENEMY_START_Y_MIN,ENEMY_START_Y_MAX))
     ENEMY_X_CHANGE.append(ENEMY_SPEED_X)
     ENEMY_Y_CHANGE.append(ENEMY_SPEED_Y)
-BULLET_IMAGE = pygame.transform.scale(pygame.image.load("BULLET.png"),(60,60))
+BULLET_IMAGE = pygame.transform.scale(pygame.image.load("BULLET.png"),(70,70))
 BULLET_X = 0
 BULLET_Y = PLAYER_START_Y
 BULLET_X_CHANGE = 0
@@ -49,7 +49,7 @@ def SHOW_SCORE(x,y):
     SCREEN.blit(SCORE,(x,y))
 def GAME_OVER_TEXT():
     OVER_TEXT = FONT.render("GAME OVER!",True,(255,255,255))
-    SCREEN.blit(OVER_TEXT,(200,250))
+    SCREEN.blit(OVER_TEXT,(450,350))
 def Player(x,y):
     SCREEN.blit(PLAYER_SPACESHIP,(x,y))
 def Enemy(x,y,i):
