@@ -4,8 +4,8 @@ import random
 pygame.init()
 SCREEN_WIDTH   = 1000
 SCREEN_HEIGHT  = 800 
-PLAYER_START_X = 370
-PLAYER_START_Y = 380
+PLAYER_START_X = 500
+PLAYER_START_Y = 600
 SCREEN = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
 ENEMY_START_Y_MIN  = 50
 ENEMY_START_Y_MAX  = 150
@@ -28,7 +28,7 @@ ENEMY_X_CHANGE = []
 ENEMY_Y_CHANGE = []
 ENEMY_COUNT = 6
 for _i in range(ENEMY_COUNT): # _i = THROW AWAY VARIABLE
-    ENEMY_IMAGE.append(pygame.transform.scale(pygame.image.load("ENEMY_SPACESHIP.png"),(60,60)))  
+    ENEMY_IMAGE.append(pygame.transform.scale(pygame.image.load("ENEMY_SPACESHIP.png"),(100,100)))  
     ENEMY_X.append(random.randint(0,SCREEN_WIDTH-50))
     ENEMY_Y.append(random.randint(ENEMY_START_Y_MIN,ENEMY_START_Y_MAX))
     ENEMY_X_CHANGE.append(ENEMY_SPEED_X)
@@ -40,16 +40,16 @@ BULLET_X_CHANGE = 0
 BULLET_Y_CHANGE = BULLET_SPEED_Y
 BULLET_STATE = "ready"
 SCORE_VALUE = 0
-FONT = pygame.font.SysFont("Comic Sans MS",32)
+FONT = pygame.font.SysFont("Comic Sans MS",50)
 TEXT_X = 10
 TEXT_Y = 10
-OVER_FONT = pygame.font.SysFont("Comic Sans MS",64)
+OVER_FONT = pygame.font.SysFont("Comic Sans MS",70)
 def SHOW_SCORE(x,y):
     SCORE = FONT.render("SCORE : " + str(SCORE_VALUE),True,(255,255,255))
     SCREEN.blit(SCORE,(x,y))
 def GAME_OVER_TEXT():
-    OVER_TEXT = FONT.render("GAME OVER!",True,(255,255,255))
-    SCREEN.blit(OVER_TEXT,(450,350))
+    OVER_TEXT = FONT.render("GAME OVER!",True,(255,0,0))
+    SCREEN.blit(OVER_TEXT,(400,350))
 def Player(x,y):
     SCREEN.blit(PLAYER_SPACESHIP,(x,y))
 def Enemy(x,y,i):
@@ -81,9 +81,9 @@ while RUNNING:
     PLAYER_X += PLAYER_X_CHANGE
     PLAYER_X = max(0,min( PLAYER_X,SCREEN_WIDTH- 64 ))
     for i in range(ENEMY_COUNT):
-        if ENEMY_Y[i] > 340 :
+        if ENEMY_Y[i] > 500 :
             for j in range(ENEMY_COUNT):
-                ENEMY_Y[j] = 2000
+                ENEMY_Y[j] = 2500
             GAME_OVER_TEXT()
             break
         ENEMY_X[i] += ENEMY_X_CHANGE[i]
